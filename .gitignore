@@ -1,18 +1,20 @@
+# OS Stuff
 .DS_Store
 .eslintcache
+.directory
 Thumbs.db
-/electron/
-/test/
-/node_modules/
-/dist/
-/release/
-node_modules
-yarn.lock
+__pycache__/
 
 
 # IntelliJ platform
 .idea/
 *.iml
 
-# Dolphin file manager
-.directory
+/electron/
+/test/
+/dist/
+/release/
+node_modules/
+yarn.lock
+
+

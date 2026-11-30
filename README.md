@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Alex313031/univeral-paperclips-electron/master/Logo.png" width="200">
+  <img src="https://raw.githubusercontent.com/Alex313031/universal-paperclips-electron/master/Logo.png" width="200">
 </p>
 
 <div align="center">
@@ -22,11 +22,11 @@ _The game's main user interface_
 
 ## Windows
 
-There are .exe installers, and portable .zips in [Releases](https://github.com/Alex313031/univeral-paperclips-electron/releases).
+There are .exe installers, and portable .zips in [Releases](https://github.com/Alex313031/universal-paperclips-electron/releases).
 
 ## Linux
 
-There are .deb installers, .AppImages, and portable .zips in [Releases](https://github.com/Alex313031/univeral-paperclips-electron/releases).
+There are .deb installers, .AppImages, and portable .zips in [Releases](https://github.com/Alex313031/universal-paperclips-electron/releases).
 
 ## MacOS
 
@@ -38,8 +38,8 @@ Requires nodejs 14, or 16. It is reccomended to use [nvm](https://github.com/nvm
 Yarn can also be used.
 
 ```bash
-git clone https://github.com/Alex313031/univeral-paperclips-electron.git
-cd univeral-paperclips-electron
+git clone https://github.com/Alex313031/universal-paperclips-electron.git
+cd universal-paperclips-electron
 nvm install # Only use if you are using nvm
 npm install # Install needed npm deps
 npm run start # Run app in dev mode
@@ -48,7 +48,7 @@ npm run dist # To make installation packages
 
 ## Documentation
 
-See [Docs](https://github.com/Alex313031/univeral-paperclips-electron/tree/master/docs#readme)
+See [Docs](https://github.com/Alex313031/universal-paperclips-electron/tree/master/docs#readme)
 
 ## TODO
 

@@ -1,8 +1,9 @@
 const { app, BrowserWindow, Menu } = require('electron');
 const electronLog = require('electron-log');
-const contextMenu = require('electron-context-menu');
+// electron-context-menu 4.x is ESM-only. require() of an ES module returns its
+// namespace object, so the function itself is the default export.
+const contextMenu = require('electron-context-menu').default;
 const path = require('path');
-const url = require('url');
 
 // Initialize Electron remote module
 require('@electron/remote/main').initialize();
@@ -50,7 +51,7 @@ async function createWindow() {
         label: 'Go Back',
         accelerator: 'Alt+Left',
         click(item, focusedWindow) {
-          if (focusedWindow) focusedWindow.webContents.goBack();
+          if (focusedWindow) focusedWindow.webContents.navigationHistory.goBack();
           electronLog.info('Navigated back');
         }
       },
@@ -58,7 +59,7 @@ async function createWindow() {
         label: 'Go Forward',
         accelerator: 'Alt+Right',
         click(item, focusedWindow) {
-          if (focusedWindow) focusedWindow.webContents.goForward();
+          if (focusedWindow) focusedWindow.webContents.navigationHistory.goForward();
           electronLog.info('Navigated forward');
         }
       },
@@ -122,7 +123,7 @@ async function createWindow() {
         label: 'Open Electron DevTools',
         accelerator: isMac ? 'CmdorCtrl+Shift+F12' : 'F12',
         click(item, focusedWindow) {
-          focusedWindow.openDevTools({ mode: 'detach' });
+          if (focusedWindow) focusedWindow.webContents.openDevTools({ mode: 'detach' });
         }
       },
       { type: 'separator' },
@@ -141,7 +142,7 @@ async function createWindow() {
       {
         label: 'Created by Alex313031',
         click() {
-          new BrowserWindow({ width: 1024, height: 768, useContentSize: true }).loadURL('https://github.com/Alex313031/Thorium_NetLog_Viewer#readme');
+          new BrowserWindow({ width: 1024, height: 768, useContentSize: true }).loadURL('https://github.com/Alex313031/universal-paperclips-electron#readme');
         }
       },
       { type: 'separator' },
@@ -157,7 +158,7 @@ async function createWindow() {
             title: 'humans.txt',
             darkTheme: true
           });
-          humansWindow.loadFile('./humans.txt');
+          humansWindow.loadFile(path.join(__dirname, 'humans.txt'));
           electronLog.info('Opened humans.txt :)');
         }
       },
@@ -173,7 +174,7 @@ async function createWindow() {
             title: 'License',
             darkTheme: true
           });
-          licenseWindow.loadFile('./license.md');
+          licenseWindow.loadFile(path.join(__dirname, 'license.md'));
           electronLog.info('Opened license.md');
         }
       },
@@ -202,7 +203,7 @@ async function createWindow() {
             }
           });
           require('@electron/remote/main').enable(aboutWindow.webContents);
-          aboutWindow.loadFile('./about.html');
+          aboutWindow.loadFile(path.join(__dirname, 'about.html'));
           electronLog.info('Opened about.html');
         }
       }
@@ -211,11 +212,7 @@ async function createWindow() {
   ]));
 
   // Load the index.html of the app.
-  mainWindow.loadURL(url.format({
-    pathname: path.join(__dirname, 'index.html'),
-    protocol: 'file:',
-    slashes: true
-  }));
+  mainWindow.loadFile(path.join(__dirname, 'index.html'));
 }
 
 contextMenu({

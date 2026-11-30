@@ -1,0 +1,31 @@
+{
+  "extends": [ "stylelint-config-standard" ],
+  "rules": {
+    "alpha-value-notation": null,
+    "at-rule-empty-line-before": null,
+    "at-rule-no-vendor-prefix": null,
+    "color-function-alias-notation": null,
+    "color-function-notation": "legacy",
+    "color-hex-length": null,
+    "comment-empty-line-before": null,
+    "comment-whitespace-inside": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+    "declaration-empty-line-before": null,
+    "declaration-property-value-no-unknown": [ true, {
+      "ignoreProperties": {
+        "/^background/": "/^-ms-linear-gradient/"
+      }
+    } ],
+    "font-family-name-quotes": null,
+    "function-url-quotes": null,
+    "length-zero-no-unit": null,
+    "media-feature-range-notation": null,
+    "no-descending-specificity": null,
+    "property-no-vendor-prefix": null,
+    "rule-empty-line-before": null,
+    "selector-class-pattern": null,
+    "selector-id-pattern": null,
+    "shorthand-property-no-redundant-values": null,
+    "value-no-vendor-prefix": null
+  }
+}

@@ -1,9 +1,13 @@
 {
-  "electronVersion": "22.3.27",
+  "electronVersion": "44.11.6",
+  "electronDownload": {
+    "version": "44.11.6",
+    "mirror": "https://github.com/Alex313031/electron-legacy/releases/download/v"
+  },
   "asar": true,
   "productName": "Universal Paperclips",
   "appId": "com.alex313031.universalpaperclips",
-  "copyright": "Copyright © 2024 Alex313031",
+  "copyright": "Copyright © 2026 Alex313031",
   "generateUpdatesFilesForAllChannels": false,
   "directories": {
       "app": "src",
@@ -32,7 +36,7 @@
     "synopsis": "An incremental game about an AI created to produce paperclips. Electron native app port.",
     "category": "Game;Media;",
     "executableName": "universal-paperclips",
-    "artifactName": "universal-paperclips_${version}_${arch}.${ext}",
+    "artifactName": "Universal_Paperclips_linux_${version}_${arch}.${ext}",
     "desktop": {
       "Name": "Universal Paperclips",
       "StartupWMClass": "universal-paperclips",
@@ -49,24 +53,24 @@
     ],
     "publisherName": "Alex313031",
     "executableName": "universal_paperclips",
-    "artifactName": "universal_paperclips_win64_${version}_${arch}.${ext}"
+    "artifactName": "Universal_Paperclips_win32_${version}_${arch}.${ext}"
   },
   "nsis": {
     "shortcutName": "Universal Paperclips",
-    "artifactName": "universal_paperclips_setup_${version}_${arch}.${ext}",
+    "artifactName": "Universal_Paperclips_setup_${version}_${arch}.${ext}",
     "uninstallDisplayName": "Universal Paperclips ${version}",
     "deleteAppDataOnUninstall": false,
     "oneClick": false,
     "allowToChangeInstallationDirectory": true
   },
   "portable": {
-    "artifactName": "universal_paperclips_portable_${version}_${arch}.${ext}"
+    "artifactName": "Universal_Paperclips_portable_${version}_${arch}.${ext}"
   },
   "mac": {
     "category": "public.app-category.games",
     "icon": "build/icon.icns",
     "darkModeSupport": true,
-    "artifactName": "universal_paperclips_${version}_macos_${arch}.${ext}",
+    "artifactName": "Universal_Paperclips_macos_${version}_${arch}.${ext}",
     "target": [
       "dmg",
       "zip"

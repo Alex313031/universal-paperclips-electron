@@ -2,41 +2,24 @@
   "name": "universal-paperclips",
   "appName": "universal-paperclips",
   "productName": "Universal Paperclips",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "An incremental game about an AI created to produce paperclips. Electron native app port.",
   "main": "./app.js",
   "engines": {
-    "node": ">=14"
+    "node": ">=22"
   },
-  "scripts": {
-    "start": "electron .",
-    "winstart": "electron .",
-    "test": "npm run lint",
-    "dev": "cross-env QUARK_TEST=1 NODE_ENV=development electron .",
-    "burn": "rimraf package-lock.json",
-    "clean": "rimraf node_modules",
-    "lint": "eslint \"./**/*.js*\" \"./**/*.css*\""
-  },
-  "repository": "https://github.com/Alex313031/univeral-paperclips-electron.git",
   "author": "Alex313031 <alex313031@gmail.com>",
-  "homepage": "https://github.com/Alex313031/univeral-paperclips-electron#readme",
-  "bugs": {
-    "url": "https://github.com/Alex313031/univeral-paperclips-electron/issues"
-  },
   "license": "MIT",
-  "copyright": "Copyright © 2024 Alex313031",
-  "devDependencies": {
-    "asar": "3.2.0",
-    "cross-env": "7.0.3",
-    "electron": "22.3.27",
-    "electron-builder": "23.6.0",
-    "eslint": "8.44.0",
-    "rimraf": "3.0.2"
+  "copyright": "Copyright © 2026 Alex313031",
+  "repository": "https://github.com/Alex313031/universal-paperclips-electron.git",
+  "homepage": "https://github.com/Alex313031/universal-paperclips-electron#readme",
+  "bugs": {
+    "url": "https://github.com/Alex313031/universal-paperclips-electron/issues"
   },
   "dependencies": {
-    "@electron/remote": "2.1.2",
-    "electron-context-menu": "3.6.1",
-    "electron-log": "5.1.2",
-    "electron-store": "8.2.0"
+    "@electron/remote": "2.1.4",
+    "electron-context-menu": "4.1.2",
+    "electron-log": "5.4.4",
+    "electron-store": "11.0.2"
   }
 }

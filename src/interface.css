@@ -436,7 +436,6 @@ canvas {
 #investmentDiv2 {
   float: left;
   width: 65%; 
-  text-align: top;
   margin-top: 0; 
   margin-left: 5px;  
 }
@@ -450,7 +449,6 @@ canvas {
 #stratDiv2 {
   float: left;
   width: 60%; 
-  text-align: top;
   margin-top: 0; 
   margin-left: 5px;   
 }
