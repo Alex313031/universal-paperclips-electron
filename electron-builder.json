@@ -35,8 +35,8 @@
     "vendor": "Alex313031",
     "synopsis": "An incremental game about an AI created to produce paperclips. Electron native app port.",
     "category": "Game;Media;",
-    "executableName": "universal-paperclips",
-    "artifactName": "Universal_Paperclips_linux_${version}_${arch}.${ext}",
+    "executableName": "universal_paperclips",
+    "artifactName": "Universal_Paperclips_${version}_linux_${arch}.${ext}",
     "desktop": {
       "Name": "Universal Paperclips",
       "StartupWMClass": "universal-paperclips",
@@ -53,7 +53,7 @@
     ],
     "publisherName": "Alex313031",
     "executableName": "universal_paperclips",
-    "artifactName": "Universal_Paperclips_win32_${version}_${arch}.${ext}"
+    "artifactName": "Universal_Paperclips_${version}_win_${arch}.${ext}"
   },
   "nsis": {
     "shortcutName": "Universal Paperclips",
@@ -70,7 +70,7 @@
     "category": "public.app-category.games",
     "icon": "build/icon.icns",
     "darkModeSupport": true,
-    "artifactName": "Universal_Paperclips_macos_${version}_${arch}.${ext}",
+    "artifactName": "Universal_Paperclips_${version}_macos_${arch}.${ext}",
     "target": [
       "dmg",
       "zip"

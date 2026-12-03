@@ -2,14 +2,14 @@
   "name": "universal-paperclips",
   "appName": "universal-paperclips",
   "productName": "Universal Paperclips",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "An incremental game about an AI created to produce paperclips. Electron native app port.",
   "main": "./app.js",
   "engines": {
     "node": ">=22"
   },
   "author": "Alex313031 <alex313031@gmail.com>",
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "copyright": "Copyright © 2026 Alex313031",
   "repository": "https://github.com/Alex313031/universal-paperclips-electron.git",
   "homepage": "https://github.com/Alex313031/universal-paperclips-electron#readme",

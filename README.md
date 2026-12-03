@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Alex313031/universal-paperclips-electron/master/Logo.png" width="200">
+  <img src="https://raw.githubusercontent.com/Alex313031/universal-paperclips-electron/main/Logo.png" width="200">
 </p>
 
 <div align="center">
@@ -26,29 +26,34 @@ There are .exe installers, and portable .zips in [Releases](https://github.com/A
 
 ## Linux
 
-There are .deb installers, .AppImages, and portable .zips in [Releases](https://github.com/Alex313031/universal-paperclips-electron/releases).
+There are .deb and .rpm installers, .AppImages, and portable .zips in [Releases](https://github.com/Alex313031/universal-paperclips-electron/releases).
 
 ## MacOS
 
-Working on it. Need a Mac to build.
+There are no prebuilt packages yet, but it can be built from source on a Mac with `npm run distMac`.
 
 # Developing/Building
 
-Requires nodejs 14, or 16. It is reccomended to use [nvm](https://github.com/nvm-sh/nvm) for installing/managing node versions.
-Yarn can also be used.
+Requires Node.js 22 or newer. It is recommended to use [nvm](https://github.com/nvm-sh/nvm) for installing/managing node versions.
+Use npm; the lockfiles and scripts are set up for it.
 
 ```bash
 git clone https://github.com/Alex313031/universal-paperclips-electron.git
 cd universal-paperclips-electron
 nvm install # Only use if you are using nvm
 npm install # Install needed npm deps
-npm run start # Run app in dev mode
-npm run dist # To make installation packages
+npm run start # Run the app from source
+npm run dev # Run it with logging to a file
+npm run lint # Run eslint and stylelint
+npm run build # Make an unpacked build in dist/ for this OS
+npm run distWin # Make Windows packages, x64 and ia32
+npm run distLinux # Make Linux packages
+npm run distMac # Make macOS packages, x64 and arm64
 ```
 
 ## Documentation
 
-See [Docs](https://github.com/Alex313031/universal-paperclips-electron/tree/master/docs#readme)
+See [Docs](https://github.com/Alex313031/universal-paperclips-electron/tree/main/docs#readme)
 
 ## TODO
 

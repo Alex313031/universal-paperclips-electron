@@ -331,8 +331,5 @@ electronLog.info('Chromium Version: ' + [ chromeVer ]);
 electronLog.info('NodeJS Version: ' + [ nodeVer ]);
 electronLog.info('V8 Version: ' + [ v8Ver ]);
 
-app.commandLine.appendSwitch('enable-local-file-accesses');
 app.commandLine.appendSwitch('enable-quic');
-app.commandLine.appendSwitch('enable-ui-devtools');
 app.commandLine.appendSwitch('ignore-gpu-blocklist');
-app.commandLine.appendSwitch('enable-gpu-rasterization');
