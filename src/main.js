@@ -1073,6 +1073,12 @@ if (resultsFlag == 1 && autoTourneyFlag == 1 && autoTourneyStatus ==1 && tournam
         resultsTimer = 0;
         }
     }    
+
+if (autoTourneyResume == 1 && autoTourneyFlag == 1 && autoTourneyStatus == 1 && tourneyInProg == 0 && operations>=tourneyCost) {
+    newTourney();
+    runTourney();
+    resultsTimer = 0;
+    }
     
     
 tournamentStuffElement.onmouseover = function() {revealGrid()};
@@ -1979,9 +1985,14 @@ function toggleAutoTourney(){
 }
 
 
-function newTourney(){
+// resumed: the tournament was paid for before the game was saved and is
+// started again from its first round, see resumeTourney().
+function newTourney(resumed){
     
     resultsFlag = 0;
+    autoTourneyResume = 0;
+    // The rounds of a tournament still running belong to the one before.
+    tourneyRun++;
     
     tournamentTableElement.style.display = "";
     tournamentResultsTableElement.style.display = "none";
@@ -1994,8 +2005,10 @@ function newTourney(){
         strats[i].currentScore = 0;
     }
     stratCounter = 0;
+    if (!resumed){
     standardOps = standardOps - tourneyCost;
     tourneyLvl++;
+    }
     generateGrid();
     
     btnRunTournamentElement.disabled = false;
@@ -2004,6 +2017,38 @@ function newTourney(){
     tourneyDisplayElement.innerHTML = "Pick strategy, run tournament, gain yomi";
     
     
+}
+
+// Counts the tournaments started. A round checks it between its timers, and
+// stops when a newer tournament has replaced the one it belongs to.
+var tourneyRun = 0;
+
+// 1 when a saved game had finished a tournament with AutoTourney on: the
+// main loop then starts the next one as soon as there are the ops for it.
+var autoTourneyResume = 0;
+
+// Called by the load functions, after refresh(), with the saved tourneyInProg.
+// Only the fact that a tournament was running is saved, not its scores, and
+// refresh() clears that too, so without this a loaded game needs "New
+// Tournament" and "Run" pressed again, and pays for a second tournament.
+function resumeTourney(wasInProg){
+    
+    autoTourneyStatusElement.innerHTML = (autoTourneyStatus==1) ? "ON" : "OFF";
+    
+    var auto = (autoTourneyFlag == 1 && autoTourneyStatus == 1);
+    
+    if (wasInProg == 1 && strats.length > 0){
+        // Start the interrupted tournament again, without paying again. Not
+        // run unless AutoTourney is on: "Run" is left enabled instead.
+        newTourney(true);
+        if (auto){
+            runTourney();
+        }
+    } else if (auto && resultsFlag == 1){
+        // Between tournaments. The main loop only starts the next one while
+        // the results of the last are showing, and those are not saved.
+        autoTourneyResume = 1;
+    }
 }
 
 function runTourney(){
@@ -2266,6 +2311,7 @@ function calcPayoff(hm, vm){
 
 
 function round(roundNum){
+    var run = tourneyRun;
     roundSetup();
     roundLoop();
     
@@ -2278,6 +2324,9 @@ function round(roundNum){
     
     
     function roundLoop(){
+    if (run != tourneyRun){
+        return;
+        }
     if (rCounter<10){
         runRound();
         setTimeout(function(){clearGrid();}, 50);
@@ -2289,6 +2338,10 @@ function round(roundNum){
     
     
     function clearGrid() {
+        
+        if (run != tourneyRun){
+            return;
+            }
         
         payoffCellAAElement.style.backgroundColor = "white";
         payoffCellABElement.style.backgroundColor = "white";
@@ -4970,6 +5023,7 @@ for(var i=0; i < activeProjects.length; i++){
         probesLostDrift: probesLostDrift,
         probesLostCombat: probesLostCombat,
         probeFac: probeFac,
+        probeHarv: probeHarv,
         probeWire: probeWire,
         probeCombat: probeCombat,
         attackSpeed: attackSpeed,
@@ -5259,6 +5313,7 @@ for(var i=0; i < activeProjects.length; i++){
         probesLostDrift: probesLostDrift,
         probesLostCombat: probesLostCombat,
         probeFac: probeFac,
+        probeHarv: probeHarv,
         probeWire: probeWire,
         probeCombat: probeCombat,
         attackSpeed: attackSpeed,
@@ -5548,6 +5603,7 @@ for(var i=0; i < activeProjects.length; i++){
         probesLostDrift: probesLostDrift,
         probesLostCombat: probesLostCombat,
         probeFac: probeFac,
+        probeHarv: probeHarv,
         probeWire: probeWire,
         probeCombat: probeCombat,
         attackSpeed: attackSpeed,
@@ -5838,6 +5894,8 @@ function load() {
         probesLostDrift = loadGame.probesLostDrift;
         probesLostCombat = loadGame.probesLostCombat;
         probeFac = loadGame.probeFac;
+        // Saves from before probeHarv was saved do not have it.
+        probeHarv = (typeof loadGame.probeHarv === 'number') ? loadGame.probeHarv : 0;
         probeWire = loadGame.probeWire;
         probeCombat = loadGame.probeCombat;
         attackSpeed = loadGame.attackSpeed;
@@ -5882,6 +5940,7 @@ function load() {
     
     
     refresh();
+    resumeTourney(loadGame.tourneyInProg);
     
     if (resetFlag!=2){
         reset();
@@ -6164,6 +6223,8 @@ function load1() {
         probesLostDrift = loadGame.probesLostDrift;
         probesLostCombat = loadGame.probesLostCombat;
         probeFac = loadGame.probeFac;
+        // Saves from before probeHarv was saved do not have it.
+        probeHarv = (typeof loadGame.probeHarv === 'number') ? loadGame.probeHarv : 0;
         probeWire = loadGame.probeWire;
         probeCombat = loadGame.probeCombat;
         attackSpeed = loadGame.attackSpeed;
@@ -6191,6 +6252,7 @@ function load1() {
     project51.priceTag =  "(" + qChipCost + " ops)";
     
     refresh();
+    resumeTourney(loadGame.tourneyInProg);
     
 }
 
@@ -6470,6 +6532,8 @@ function load2() {
         probesLostDrift = loadGame.probesLostDrift;
         probesLostCombat = loadGame.probesLostCombat;
         probeFac = loadGame.probeFac;
+        // Saves from before probeHarv was saved do not have it.
+        probeHarv = (typeof loadGame.probeHarv === 'number') ? loadGame.probeHarv : 0;
         probeWire = loadGame.probeWire;
         probeCombat = loadGame.probeCombat;
         attackSpeed = loadGame.attackSpeed;
@@ -6498,6 +6562,7 @@ function load2() {
     
     
     refresh();
+    resumeTourney(loadGame.tourneyInProg);
     
 }
 
