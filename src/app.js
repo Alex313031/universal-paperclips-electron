@@ -1,4 +1,4 @@
-const { app, BrowserWindow, dialog, Menu } = require('electron');
+const { app, BrowserWindow, dialog, Menu, nativeTheme } = require('electron');
 const electronLog = require('electron-log');
 // electron-context-menu 4.x is ESM-only. require() of an ES module returns its
 // namespace object, so the function itself is the default export.
@@ -39,6 +39,15 @@ const darkModeCSS = 'html { background-color: #ffffff; filter: invert(1); }';
 // What insertCSS() gave for the style sheet, to remove it again. null when it
 // is not in the page.
 let darkModeKey = null;
+
+// Makes what the system draws for the app match dark_mode: the menu bar, the
+// menus, the dialogs and, where the system has one, the dark title bar.
+// Either 'dark' or 'light', never 'system', so that the two always agree
+// with the page whatever the system's own theme is.
+function applyNativeTheme() {
+  nativeTheme.themeSource = dark_mode ? 'dark' : 'light';
+}
+applyNativeTheme();
 
 // Makes the page in |contents| match dark_mode.
 async function applyDarkMode(contents) {
@@ -115,6 +124,7 @@ async function createWindow() {
           dark_mode = !dark_mode;
           store.set('dark_mode', dark_mode);
           electronLog.info('Dark mode ' + (dark_mode ? 'on' : 'off'));
+          applyNativeTheme();
           applyDarkMode(mainWindow.webContents);
           setMenu();
         }
