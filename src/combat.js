@@ -681,7 +681,7 @@ function battleRestart(){
 //	}
 	
 	var ClearFrame = function(){
-		canvas.width = canvas.width
+		context.clearRect(0, 0, canvas.width, canvas.height);
         
 //        var ctx = canvas.getContext("2d");
 //        ctx.font = "16px Times";

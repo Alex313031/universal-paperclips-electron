@@ -3729,7 +3729,6 @@ function spellf(userInput) {
 
      else {
         throw new Error("Invalid Input");
-        return;
     }
     
     if (numToWorkOn.indexOf("e+") !== -1) {
@@ -3761,7 +3760,6 @@ function spellf(userInput) {
     //Put limit check on the program, placevalue map should be increased to increase capacity
     if (numToWorkOn.length >= 303) {
         throw new Error("Number out of bonds!");
-        return;
     } else {
         return convertToString(numToWorkOn);
     }
