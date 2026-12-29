@@ -1,6 +1,7 @@
 ----TODO----
 
- - Add auto-save feature
+ - Add auto-save feature/notifications about slots
+ - Tweak dark mode theme
 
 ------------Notes-----------------
 main accent color: #000000 or grey
