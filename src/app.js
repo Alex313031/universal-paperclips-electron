@@ -70,15 +70,15 @@ async function applyDarkMode(contents) {
   }
 }
 
-// Asks before the game is closed by |action| ('Quit' or 'Relaunch'): the game
-// saves itself every few seconds, not at the moment it is closed. Returns
+// Asks before the game is closed by |action| ('Quit' or 'Relaunch'), against
+// a slip of the hand: the game saves itself as its page goes away. Returns
 // true to go ahead.
 function confirmClose(action) {
   const options = {
     type: 'question',
     title: action + ' Universal Paperclips',
     message: action + ' Universal Paperclips?',
-    detail: 'Progress since the last save will be lost.',
+    detail: 'The game is saved first.',
     buttons: [action, 'Cancel'],
     defaultId: 1,
     cancelId: 1,

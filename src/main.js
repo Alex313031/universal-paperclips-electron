@@ -4623,6 +4623,22 @@ if (dismantle >= 7) {
     
 }, 10);
 
+// Save On Exit
+
+// The game otherwise saves itself only every 25 seconds, and what it starts
+// from is that save, not a slot. Closed or reloaded in between, it came back
+// up to 25 seconds old: a probe design just changed was back as it had been.
+//
+// skipExitSave is set by what replaces the save and then reloads, reset() and
+// loadFromFile(): saving the running game there would put it straight back.
+var skipExitSave = false;
+
+window.addEventListener("beforeunload", function(){
+    if (!skipExitSave) {
+        save();
+    }
+});
+
 // Slow Loop
 
 var saveTimer = 0;
@@ -6570,6 +6586,7 @@ function reset() {
     localStorage.removeItem("saveProjectsFlags");
     localStorage.removeItem("saveProjectsActive");
     localStorage.removeItem("saveStratsActive");
+    skipExitSave = true;
     location.reload();
 }
 
@@ -6667,6 +6684,7 @@ function loadFromFile() {
             // it is opened. load() is written for a game that has only just
             // started: run over one in progress, it adds every project and
             // strategy a second time beside the ones already there.
+            skipExitSave = true;
             location.reload();
         };
 
