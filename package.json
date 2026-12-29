@@ -2,7 +2,7 @@
   "name": "universal-paperclips",
   "appName": "universal-paperclips",
   "productName": "Universal Paperclips",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "An incremental game about an AI created to produce paperclips. Electron native app port.",
   "main": "./src/app.js",
   "engines": {
@@ -41,7 +41,7 @@
     "@electron/asar": "4.3.4",
     "@eslint/js": "9.39.5",
     "cross-env": "10.1.0",
-    "electron": "git+https://github.com/Alex313031/electron-legacy#v44.11.6",
+    "electron": "git+https://github.com/Alex313031/electron-legacy#v44.13.1",
     "electron-builder": "24.13.3",
     "eslint": "9.39.5",
     "globals": "14.0.0",
@@ -50,6 +50,6 @@
     "stylelint-config-standard": "39.0.1"
   },
   "resolutions": {
-    "electron": "git+https://github.com/Alex313031/electron-legacy#v44.11.6"
+    "electron": "git+https://github.com/Alex313031/electron-legacy#v44.13.1"
   }
 }

@@ -1,7 +1,7 @@
 {
-  "electronVersion": "44.11.6",
+  "electronVersion": "44.13.1",
   "electronDownload": {
-    "version": "44.11.6",
+    "version": "44.13.1",
     "mirror": "https://github.com/Alex313031/electron-legacy/releases/download/v"
   },
   "asar": true,

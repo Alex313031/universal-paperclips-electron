@@ -6498,16 +6498,21 @@ function loadPrestige() {
         prestigeS = loadPrestige.prestigeS;
 }    
 
+// The parts of a saved game, by the names they have in localStorage and in a
+// save file. savePrestige is apart from the rest: it outlives a reset, and a
+// game that has never finished has none.
+var saveFileKeys = ["saveGame", "saveProjectsUses", "saveProjectsFlags", "saveProjectsActive", "saveStratsActive"];
+
 function saveToFile() {
     save();
 
-    const saveData = {
-        saveGame: JSON.parse(localStorage.getItem("saveGame")),
-        saveProjectsUses: JSON.parse(localStorage.getItem("saveProjectsUses")),
-        saveProjectsFlags: JSON.parse(localStorage.getItem("saveProjectsFlags")),
-        saveProjectsActive: JSON.parse(localStorage.getItem("saveProjectsActive")),
-        saveStratsActive: JSON.parse(localStorage.getItem("saveStratsActive")),
-    };
+    const saveData = {};
+    for (const key of saveFileKeys) {
+        saveData[key] = JSON.parse(localStorage.getItem(key));
+    }
+    if (localStorage.getItem("savePrestige") != null) {
+        saveData.savePrestige = JSON.parse(localStorage.getItem("savePrestige"));
+    }
 
     const jsonData = JSON.stringify(saveData, null, 2);
     const blob = new Blob([jsonData], { type: 'application/json' });
@@ -6517,11 +6522,32 @@ function saveToFile() {
     downloadLink.href = url;
     downloadLink.download = 'saveData.json';
     downloadLink.click();
+    // Not at once: the download is started from the URL after this returns.
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
-  
+
+// Whether what was read from a file is a saved game. Checked before anything
+// is stored: a part that is missing would be stored as the text "undefined",
+// which load() cannot read, and it is run every time the game starts.
+function isSaveData(saveData) {
+    if (saveData === null || typeof saveData !== 'object') {
+        return false;
+    }
+    if (saveData.saveGame === null || typeof saveData.saveGame !== 'object' || Array.isArray(saveData.saveGame)) {
+        return false;
+    }
+    for (const key of saveFileKeys.slice(1)) {
+        if (!Array.isArray(saveData[key])) {
+            return false;
+        }
+    }
+    return true;
+}
+
 function loadFromFile() {
     const fileInput = document.createElement('input');
     fileInput.type = 'file';
+    fileInput.accept = '.json,application/json';
 
     fileInput.addEventListener('change', (event) => {
         const file = event.target.files[0];
@@ -6534,17 +6560,36 @@ function loadFromFile() {
         const reader = new FileReader();
 
         reader.onload = (event) => {
-            const jsonData = event.target.result;
-            const saveData = JSON.parse(jsonData);
+            let saveData;
+            try {
+                saveData = JSON.parse(event.target.result);
+            } catch (error) {
+                saveData = null;
+            }
+            if (!isSaveData(saveData)) {
+                console.error('Not a save file: ' + file.name);
+                displayMessage('Could not load ' + file.name + ': it is not a Universal Paperclips save file');
+                return;
+            }
 
             // Update localStorage with the loaded data
-            localStorage.setItem("saveGame", JSON.stringify(saveData.saveGame));
-            localStorage.setItem("saveProjectsUses", JSON.stringify(saveData.saveProjectsUses));
-            localStorage.setItem("saveProjectsFlags", JSON.stringify(saveData.saveProjectsFlags));
-            localStorage.setItem("saveProjectsActive", JSON.stringify(saveData.saveProjectsActive));
-            localStorage.setItem("saveStratsActive", JSON.stringify(saveData.saveStratsActive));
+            for (const key of saveFileKeys) {
+                localStorage.setItem(key, JSON.stringify(saveData[key]));
+            }
+            if (saveData.savePrestige != null && typeof saveData.savePrestige === 'object') {
+                localStorage.setItem("savePrestige", JSON.stringify(saveData.savePrestige));
+            }
 
-            load();
+            // Start again from what was just stored, the way the game does when
+            // it is opened. load() is written for a game that has only just
+            // started: run over one in progress, it adds every project and
+            // strategy a second time beside the ones already there.
+            location.reload();
+        };
+
+        reader.onerror = () => {
+            console.error('Could not read ' + file.name);
+            displayMessage('Could not read ' + file.name);
         };
 
         reader.readAsText(file, 'utf-8');

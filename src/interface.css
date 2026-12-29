@@ -913,3 +913,9 @@ p.hypnoDrone {
    border: 1px solid #ffffff;
 }
 
+/* The save, load and reset buttons sit in rows of their own, with nothing but
+   a line break between one row and the next, so they get a gap of their own. */
+#saveDiv .button2 {
+   margin: 3px 2px 3px 0;
+}
+

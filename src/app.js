@@ -45,33 +45,8 @@ async function createWindow() {
   Menu.setApplicationMenu(Menu.buildFromTemplate([
   {
     role: 'fileMenu',
-    label: 'App',
+    label: 'Game',
     submenu: [
-      {
-        label: 'Go Back',
-        accelerator: 'Alt+Left',
-        click(item, focusedWindow) {
-          if (focusedWindow) focusedWindow.webContents.navigationHistory.goBack();
-          electronLog.info('Navigated back');
-        }
-      },
-      {
-        label: 'Go Forward',
-        accelerator: 'Alt+Right',
-        click(item, focusedWindow) {
-          if (focusedWindow) focusedWindow.webContents.navigationHistory.goForward();
-          electronLog.info('Navigated forward');
-        }
-      },
-      {
-        label: 'Close Window',
-        accelerator: 'CmdorCtrl+W',
-        click(item, focusedWindow) {
-          if (focusedWindow) focusedWindow.close();
-          electronLog.info('Closed a window');
-        }
-      },
-      { type: 'separator' },
       {
         label: 'Relaunch',
         click() {
