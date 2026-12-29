@@ -1,9 +1,14 @@
-const { app, BrowserWindow, Menu } = require('electron');
+const { app, BrowserWindow, dialog, Menu } = require('electron');
 const electronLog = require('electron-log');
 // electron-context-menu 4.x is ESM-only. require() of an ES module returns its
 // namespace object, so the function itself is the default export.
 const contextMenu = require('electron-context-menu').default;
 const path = require('path');
+// electron-store 11.x is ESM-only too, see above.
+const Store = require('electron-store').default;
+
+// Preferences, kept in config.json in the app's user data directory
+const store = new Store();
 
 // Initialize Electron remote module
 require('@electron/remote/main').initialize();
@@ -25,6 +30,56 @@ const v8Ver = process.versions.v8;
 const isWin = process.platform === 'win32';
 const isMac = process.platform === 'darwin';
 
+// Whether the game is shown with all its colors inverted
+let dark_mode = store.get('dark_mode', false) === true;
+// Inverting the root element inverts everything drawn in the page, images and
+// the battle canvas included. The background is given because the page has
+// none of its own, and there would be nothing to invert.
+const darkModeCSS = 'html { background-color: #ffffff; filter: invert(1); }';
+// What insertCSS() gave for the style sheet, to remove it again. null when it
+// is not in the page.
+let darkModeKey = null;
+
+// Makes the page in |contents| match dark_mode.
+async function applyDarkMode(contents) {
+  if (contents.isDestroyed()) {
+    return;
+  }
+  try {
+    if (dark_mode && darkModeKey === null) {
+      // Taken before the await, so that two calls in a row insert it once.
+      darkModeKey = contents.insertCSS(darkModeCSS);
+      await darkModeKey;
+    } else if (!dark_mode && darkModeKey !== null) {
+      const key = await darkModeKey;
+      darkModeKey = null;
+      await contents.removeInsertedCSS(key);
+    }
+  } catch (err) {
+    darkModeKey = null;
+    electronLog.error('Could not change the theme: ' + err);
+  }
+}
+
+// Asks before the game is closed by |action| ('Quit' or 'Relaunch'): the game
+// saves itself every few seconds, not at the moment it is closed. Returns
+// true to go ahead.
+function confirmClose(action) {
+  const options = {
+    type: 'question',
+    title: action + ' Universal Paperclips',
+    message: action + ' Universal Paperclips?',
+    detail: 'Progress since the last save will be lost.',
+    buttons: [action, 'Cancel'],
+    defaultId: 1,
+    cancelId: 1,
+    noLink: true
+  };
+  const parent = BrowserWindow.getFocusedWindow();
+  const choice = parent ? dialog.showMessageBoxSync(parent, options) : dialog.showMessageBoxSync(options);
+  return choice === 0;
+}
+
 async function createWindow() {
   const mainWindow = new BrowserWindow({
     title: 'Universal Paperclips',
@@ -42,14 +97,35 @@ async function createWindow() {
       devTools: true
     }
   });
-  Menu.setApplicationMenu(Menu.buildFromTemplate([
+  // A page that has just loaded has no inserted style sheet.
+  mainWindow.webContents.on('dom-ready', () => {
+    darkModeKey = null;
+    applyDarkMode(mainWindow.webContents);
+  });
+  // Run again when dark mode is toggled: a menu item's label cannot be changed
+  // once the menu is built.
+  const setMenu = () => Menu.setApplicationMenu(Menu.buildFromTemplate([
   {
     role: 'fileMenu',
     label: 'Game',
     submenu: [
       {
+        label: dark_mode ? 'Light Mode' : 'Dark Mode',
+        click() {
+          dark_mode = !dark_mode;
+          store.set('dark_mode', dark_mode);
+          electronLog.info('Dark mode ' + (dark_mode ? 'on' : 'off'));
+          applyDarkMode(mainWindow.webContents);
+          setMenu();
+        }
+      },
+      { type: 'separator' },
+      {
         label: 'Relaunch',
         click() {
+          if (!confirmClose('Relaunch')) {
+            return;
+          }
           electronLog.warn('Restarting App...');
           app.relaunch();
           app.quit();
@@ -58,7 +134,11 @@ async function createWindow() {
       {
         label: 'Quit',
         accelerator: 'CmdOrCtrl+Q',
-        role: 'quit'
+        click() {
+          if (confirmClose('Quit')) {
+            app.quit();
+          }
+        }
       }
     ]
   },
@@ -185,6 +265,7 @@ async function createWindow() {
     ]
   }
   ]));
+  setMenu();
 
   // Load the index.html of the app.
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
