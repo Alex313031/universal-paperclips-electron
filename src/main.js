@@ -2319,6 +2319,23 @@ pick = stratPickerElement.value;
     
 }, 100);
 
+// The timer above copies the picker's value into pick ten times a second, so
+// a loaded pick has to be put into the picker too, or it is overwritten with
+// "Pick a Strat" straight away. Called by the load functions once the
+// picker has its options.
+function restoreStratPick() {
+    var wanted = String(pick);
+    for (var i = 0; i < stratPickerElement.options.length; i++) {
+        if (stratPickerElement.options[i].value === wanted) {
+            stratPickerElement.value = wanted;
+            return;
+        }
+    }
+    // Not a strategy this save has: back to "Pick a Strat".
+    stratPickerElement.value = "10";
+    pick = 10;
+}
+
 
 //--------------------------------------------------------------------------------
 
@@ -5807,6 +5824,7 @@ function load() {
         winnerPtr = loadGame.winnerPtr;
         high = loadGame.high;
         pick = loadGame.pick;
+        restoreStratPick();
         yomi = loadGame.yomi;
         yomiBoost = loadGame.yomiBoost; 
 
@@ -6132,6 +6150,7 @@ function load1() {
         winnerPtr = loadGame.winnerPtr;
         high = loadGame.high;
         pick = loadGame.pick;
+        restoreStratPick();
         yomi = loadGame.yomi;
         yomiBoost = loadGame.yomiBoost; 
 
@@ -6437,6 +6456,7 @@ function load2() {
         winnerPtr = loadGame.winnerPtr;
         high = loadGame.high;
         pick = loadGame.pick;
+        restoreStratPick();
         yomi = loadGame.yomi;
         yomiBoost = loadGame.yomiBoost; 
 
